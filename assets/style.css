@@ -219,7 +219,7 @@ section { padding: 0 40px 64px; max-width: 1000px; margin: 0 auto; position: rel
   cursor: default;
 }
 .detail-icon img { width: 100%; height: 100%; object-fit: contain; display: block; }
-.detail-icon.poko img, .detail-icon.teacher img, .detail-icon.mathik img, .detail-icon.caseclosed img { filter: drop-shadow(0 8px 24px rgba(0,0,0,0.18)); }
+.detail-icon.poko img, .detail-icon.teacher img, .detail-icon.mathik img, .detail-icon.lectio img, .detail-icon.caseclosed img { filter: drop-shadow(0 8px 24px rgba(0,0,0,0.18)); }
 .detail-icon.no-img { border-radius: 26px; }
 .detail-icon.poko.no-img { background: linear-gradient(135deg, #9BE15D, #2E9E54); box-shadow: 0 8px 28px rgba(46,158,84,0.3); }
 .detail-icon.teacher.no-img { background: linear-gradient(135deg, #3B82F6, #8B5CF6); box-shadow: 0 8px 28px rgba(99,102,241,0.3); }
@@ -365,3 +365,11 @@ footer {
   .app-card, .detail-icon, .dl-btn, .dl-big, .shot { transition: none !important; }
   .shot:hover { transform: none; }
 }
+
+/* Lectio */
+.card-icon.lectio { background: linear-gradient(135deg, #FFB43C, #F04A14); }
+.detail-icon.lectio.no-img { background: linear-gradient(135deg, #FFB43C, #F04A14); box-shadow: 0 8px 28px rgba(240,74,20,0.3); }
+.feature-ico.lectio { background: #FFE4D2; color: #C2410C; }
+.detail-blob.lectio { background: radial-gradient(circle, #ffc9a0, transparent 70%); }
+.dl-soon { cursor: default; opacity: .85; }
+.dl-soon:hover, .dl-soon:active { transform: none; box-shadow: none; }

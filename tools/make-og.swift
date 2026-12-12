@@ -37,6 +37,9 @@ let apps: [(id: String, icon: String, colors: (String, String), title: String, f
     ("caseclosed", "icon-caseclosed.png", ("#FFD84A", "#F5A524"), "Case Closed",
      "Place les suspects. Démasque le coupable.",
      "Place the suspects. Unmask the culprit."),
+    ("lectio", "icon-lectio.png", ("#FFB43C", "#F04A14"), "Lectio",
+     "Écoutez et lisez vos livres, mot à mot.",
+     "Listen to and read your books, word by word."),
 ]
 
 var cards: [Card] = [

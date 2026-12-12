@@ -87,6 +87,12 @@ kevinblayassi-site/
   publication) ; carrousel des 10 affiches App Store françaises. Couleurs `caseclosed`
   (`#FFD84A → #F5A524`). Politique `caseclosed-privacy.html` : données locales, Game Center,
   aucun suivi.
+- **Page détail Lectio (`lectio.html`)** : app **pas encore publiée** (décembre 2026), bouton
+  « Bientôt sur l'App Store » (`.dl-soon`, sans lien) ; pas encore de carte sur l'accueil. Livres audio + ePub
+  synchronisés, transcription / traduction, 1 livre offert puis achat unique. 8 visuels App Store FR / EN.
+  Couleurs `lectio` (`#FFB43C → #F04A14`). Politique `lectio-privacy.html` (aucun serveur ; recherches Open
+  Library / Google Books / Wikipédia ; iCloud privé). `lectio-sample.zip` = livre d'exemple (m4b + epub) pour
+  la vérification d'Apple. À la sortie : lien App Store + carte sur l'accueil.
 - **Politiques de confidentialité** PokoCheck, TeachBook, Mathik et Case Closed : pages légales
   complètes (stockage local, iCloud, achats Apple, pas de collecte).
 - **Design system** complet dans `style.css` : variables de thème, dark mode,
