@@ -38,7 +38,11 @@ kevinblayassi-site/
 ├── mathik-privacy.html     ← politique de confidentialité Mathik
 ├── caseclosed.html         ← page détail Case Closed (app publiée)
 ├── caseclosed-privacy.html ← politique de confidentialité Case Closed
-├── en/                   ← les 10 mêmes pages en anglais (chemins en ../assets/)
+├── lectio.html             ← page détail Lectio (pas encore publiée)
+├── lectio-privacy.html     ← politique de confidentialité Lectio
+├── lectio-sample.zip       ← livre d'exemple pour la vérification App Store
+├── app-ads.txt             ← AdMob (Case Closed)
+├── en/                   ← les mêmes pages en anglais (chemins en ../assets/)
 ├── CNAME                   ← "kevinblayassi.dev" (domaine GitHub Pages — NE PAS supprimer)
 ├── .nojekyll               ← désactive Jekyll sur GitHub Pages (NE PAS supprimer)
 ├── GUIDE-DEPLOIEMENT.md    ← guide pas-à-pas de déploiement (GitHub Pages + DNS)
@@ -51,12 +55,14 @@ kevinblayassi-site/
     ├── icon-teacher.png    ← icône de l'app TeachBook
     ├── icon-mathik.png     ← icône de l'app Mathik
     ├── icon-caseclosed.png ← icône de l'app Case Closed
+    ├── icon-lectio.png     ← icône de l'app Lectio
     ├── IMAGES-A-AJOUTER.txt ← mémo des images à fournir
     └── screenshots/
         ├── pokocheck/      ← screen1.png … screen10.png + README.txt
         ├── teachbook/      ← screen1.jpg … screen10.jpg (iPad) + en/ (captures anglaises) + README.txt
         ├── mathik/         ← screen1.jpg … screen5.jpg (iPhone) + README.txt
-        └── caseclosed/     ← screen1.jpg … screen10.jpg (iPhone, affiches FR) + en/ + README.txt
+        ├── caseclosed/     ← screen1.jpg … screen10.jpg (iPhone, affiches FR) + en/ + README.txt
+        └── lectio/         ← screen1…8.jpg (iPhone) + ipad/ (iPad) + en/ (+ en/ipad/) + README.txt
 ```
 
 ---
@@ -64,7 +70,7 @@ kevinblayassi-site/
 ## Travaux déjà réalisés
 
 - **Page d'accueil (`index.html`)** : hero, grille de cartes d'apps (PokoCheck,
-  TeachBook, Mathik, + une carte « Prochaine app 2026 »), nav, footer. Cartes cliquables
+  TeachBook, Mathik, Case Closed, Lectio), nav, footer. Cartes cliquables
   avec effet tilt (`data-tilt`).
 - **Page détail PokoCheck (`pokocheck.html`)** : app **publiée** sur l'App Store
   (id `6760971481`). Hero avec icône, bouton de téléchargement App Store, stats
@@ -88,12 +94,15 @@ kevinblayassi-site/
   (`#FFD84A → #F5A524`). Politique `caseclosed-privacy.html` : données locales, Game Center,
   aucun suivi.
 - **Page détail Lectio (`lectio.html`)** : app **pas encore publiée** (décembre 2026), bouton
-  « Bientôt sur l'App Store » (`.dl-soon`, sans lien) ; pas encore de carte sur l'accueil. Livres audio + ePub
-  synchronisés, transcription / traduction, 1 livre offert puis achat unique. 8 visuels App Store FR / EN.
+  « Bientôt sur l'App Store » (`.dl-soon`, sans lien) ; carte sur l'accueil (à la place de l'ancienne carte
+  « Prochaine app ») avec un bouton « Bientôt » (`.dl-btn.dl-soon`). iPhone, iPad (+ CarPlay, Apple Watch).
+  Livres audio + ePub synchronisés, transcription / traduction, 1 livre offert puis achat unique. Deux
+  carrousels : 8 visuels iPhone (`portrait`) puis 8 visuels iPad (`tablet`, `screenshots/lectio/ipad/`), FR / EN.
   Couleurs `lectio` (`#FFB43C → #F04A14`). Politique `lectio-privacy.html` (aucun serveur ; recherches Open
   Library / Google Books / Wikipédia ; iCloud privé). `lectio-sample.zip` = livre d'exemple (m4b + epub) pour
-  la vérification d'Apple. À la sortie : lien App Store + carte sur l'accueil.
-- **Politiques de confidentialité** PokoCheck, TeachBook, Mathik et Case Closed : pages légales
+  la vérification d'Apple. **À la sortie** : remplacer les deux `.dl-soon` (page + carte, FR / EN) par le lien
+  App Store (copier le bouton de Case Closed), remplacer les stats du hero si l'API en renvoie.
+- **Politiques de confidentialité** PokoCheck, TeachBook, Mathik, Case Closed et Lectio : pages légales
   complètes (stockage local, iCloud, achats Apple, pas de collecte).
 - **Design system** complet dans `style.css` : variables de thème, dark mode,
   blobs décoratifs flous, cartes, badges, carrousel de captures (`portrait` /
@@ -135,7 +144,7 @@ kevinblayassi-site/
 - **Couleurs d'app** : PokoCheck = dégradé vert (`poko`, `#9BE15D → #2E9E54`),
   TeachBook = dégradé bleu/violet (`teacher`), Mathik = dégradé orange
   (`mathik`, `#FFB25A → #F76B15`), Case Closed = dégradé jaune (`caseclosed`,
-  `#FFD84A → #F5A524`). Réutiliser ces classes pour rester cohérent.
+  `#FFD84A → #F5A524`), Lectio = dégradé orange / rouge (`lectio`, `#FFB43C → #F04A14`). Réutiliser ces classes pour rester cohérent.
 - **Icônes d'app** : PNG 1024×1024 **avec les coins arrondis cuits dans l'image**
   (alpha transparent). Le CSS n'arrondit rien — `.detail-icon img` est en
   `object-fit: contain`, sans `border-radius`. Les bundles `.icon` d'Icon Composer
