@@ -62,7 +62,7 @@ kevinblayassi-site/
         ├── teachbook/      ← screen1.jpg … screen10.jpg (iPad) + en/ (captures anglaises) + README.txt
         ├── mathik/         ← screen1.jpg … screen5.jpg (iPhone) + README.txt
         ├── caseclosed/     ← screen1.jpg … screen10.jpg (iPhone, affiches FR) + en/ + README.txt
-        └── lectio/         ← screen1…8.jpg (iPhone) + ipad/ (iPad) + en/ (+ en/ipad/) + README.txt
+        └── lectio/         ← screen1…8.jpg (iPhone) + en/ + README.txt
 ```
 
 ---
@@ -74,11 +74,11 @@ kevinblayassi-site/
   avec effet tilt (`data-tilt`).
 - **Page détail PokoCheck (`pokocheck.html`)** : app **publiée** sur l'App Store
   (id `6760971481`). Hero avec icône, bouton de téléchargement App Store, stats
-  (4,4 ★ · 27 avis · v2.0 · 4+ · 84,9 Mo), carrousel des 10 captures, sections
+  (note · version · âge · taille), carrousel des 10 captures, sections
   « À propos » et « Fonctionnalités ». App compagnon (non officielle) pour *Pokopia*.
 - **Page détail TeachBook (`teachbook.html`)** : app **publiée** sur l'App Store
-  (id `6785545899`, « TeachBook : carnet du prof »). Stats (5,0 ★ · 3 avis · v1.0 ·
-  4+ · 56,9 Mo), carrousel des 10 captures iPad, bouton de téléchargement.
+  (id `6785545899`, « TeachBook : carnet du prof »). Stats (note · version ·
+  âge · taille), carrousel des 10 captures iPad, bouton de téléchargement.
   Carnet de notes / agenda / plans de classe pour enseignants (iPadOS + companion
   iPhone, Apple Pencil, iCloud), gratuit à l'essai puis abonnement.
 - **Page détail Mathik (`mathik.html`)** : app **publiée** sur l'App Store
@@ -88,20 +88,19 @@ kevinblayassi-site/
   (répétition espacée, calcul mental, programmes officiels FR), mascotte π.
 - **Page détail Case Closed (`caseclosed.html`)** : app **publiée** (id `6826655216`, octobre
   2026). Jeu de déduction (placer les suspects sur le plan, démasquer le coupable), 25 affaires
-  offertes, 655 en tout, packs en achat unique, Game Center, 9 langues. Stats du hero : affaires
-  offertes · affaires · langues (l'API `itunes.apple.com/lookup` ne renvoyait encore rien à la
-  publication) ; carrousel des 10 affiches App Store françaises. Couleurs `caseclosed`
+  offertes, 655 en tout, packs en achat unique, Game Center, 9 langues. Stats du hero : note ·
+  version · âge · taille ; carrousel des 10 affiches App Store françaises. Couleurs `caseclosed`
   (`#FFD84A → #F5A524`). Politique `caseclosed-privacy.html` : données locales, Game Center,
   aucun suivi.
 - **Page détail Lectio (`lectio.html`)** : app **pas encore publiée** (décembre 2026), bouton
   « Bientôt sur l'App Store » (`.dl-soon`, sans lien) ; carte sur l'accueil (à la place de l'ancienne carte
   « Prochaine app ») avec un bouton « Bientôt » (`.dl-btn.dl-soon`). iPhone, iPad (+ CarPlay, Apple Watch).
-  Livres audio + ePub synchronisés, transcription / traduction, 1 livre offert puis achat unique. Deux
-  carrousels : 8 visuels iPhone (`portrait`) puis 8 visuels iPad (`tablet`, `screenshots/lectio/ipad/`), FR / EN.
+  Livres audio + ePub synchronisés, transcription / traduction, 1 livre offert puis achat unique. Un seul
+  carrousel : 8 visuels iPhone (`portrait`), FR / EN (pas de captures iPad sur le site).
   Couleurs `lectio` (`#FFB43C → #F04A14`). Politique `lectio-privacy.html` (aucun serveur ; recherches Open
   Library / Google Books / Wikipédia ; iCloud privé). `lectio-sample.zip` = livre d'exemple (m4b + epub) pour
   la vérification d'Apple. **À la sortie** : remplacer les deux `.dl-soon` (page + carte, FR / EN) par le lien
-  App Store (copier le bouton de Case Closed), remplacer les stats du hero si l'API en renvoie.
+  App Store (copier le bouton de Case Closed), ajouter les stats du hero (note · version · âge · taille, comme les autres apps).
 - **Politiques de confidentialité** PokoCheck, TeachBook, Mathik, Case Closed et Lectio : pages légales
   complètes (stockage local, iCloud, achats Apple, pas de collecte).
 - **Design system** complet dans `style.css` : variables de thème, dark mode,
@@ -173,10 +172,10 @@ kevinblayassi-site/
   par défaut en attendant).
 - **Icône TeachBook** : `assets/icon-teacher.png` (cahier « 20 » + Pencil) ne
   correspond plus à l'icône App Store actuelle (« A+ » violet). À remplacer.
-- **Stats Mathik** : la ligne du hero affiche Plateforme · Niveau · Langue, faute
-  de chiffres fiables — l'API `itunes.apple.com/lookup` ne renvoie encore rien pour
-  l'id `6805966325`. À aligner sur PokoCheck / TeachBook (note · avis · version ·
-  âge · taille) dès que Kevin les fournit.
+- **Stats du hero (apps publiées)** : toujours note (+ nb d'avis) · version · âge · taille,
+  tirées de `itunes.apple.com/lookup?id=<id>&country=fr` (taille = `fileSizeBytes` / 1024², en Mo ;
+  « — / Aucun avis » s'il n'y a pas d'avis). Mêmes chiffres sur les pages FR et EN. À rafraîchir
+  à chaque mise à jour d'app.
 - **Lien App Store Mathik** : pointé sur `apps.apple.com/app/id6805966325` (sans
   locale, Apple redirige vers la boutique du visiteur), alors que les autres pages
   utilisent la forme `/fr/app/<slug>/id…`. À harmoniser si l'app est bien
